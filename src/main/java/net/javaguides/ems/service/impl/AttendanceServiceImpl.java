@@ -19,7 +19,6 @@ import net.javaguides.ems.service.NotificationService;
 
 @Service
 @AllArgsConstructor
-@SuppressWarnings("null")
 public class AttendanceServiceImpl implements AttendanceService {
 
     private AttendanceRepository attendanceRepository;
@@ -84,7 +83,7 @@ public class AttendanceServiceImpl implements AttendanceService {
                 .collect(Collectors.toList());
 
         java.util.Map<LocalDate, AttendanceDTO> recordMap = existingRecords.stream()
-                .collect(Collectors.toMap(AttendanceDTO::getDate, r -> r, (r1, r2) -> r1));
+                .collect(Collectors.toMap(r -> r.getDate(), r -> r, (r1, r2) -> r1));
 
         List<AttendanceDTO> fullHistory = new java.util.ArrayList<>();
         LocalDate today = LocalDate.now();
@@ -129,7 +128,7 @@ public class AttendanceServiceImpl implements AttendanceService {
         
         // Create a map of employeeId to attendance for quick lookup
         java.util.Map<Long, Attendance> attendanceMap = existingAttendance.stream()
-                .collect(Collectors.toMap(Attendance::getEmployeeId, a -> a));
+                .collect(Collectors.toMap(a -> a.getEmployeeId(), a -> a));
         
         // Merge them
         return allEmployees.stream().map(employee -> {

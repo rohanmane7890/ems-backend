@@ -13,7 +13,6 @@ import net.javaguides.ems.repository.EmployeeRepository;
 import net.javaguides.ems.service.EmployeeService;
 
 @Service
-@SuppressWarnings("null")
 public class EmployeeServiceImpl implements EmployeeService {
 
     private final EmployeeRepository employeeRepository;
@@ -160,8 +159,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         }
 
         Employee employee = employeeRepository.findByEmail(email)
-                .orElseThrow(() ->
-                        new RuntimeException("Employee not found with email: " + email));
+                .orElseThrow(() -> new RuntimeException("Employee not found with email: " + email));
 
         return EmployeeMapper.mapToEmployeeDTO(employee);
     }
