@@ -27,7 +27,7 @@ public class AnalyticsServiceImpl implements AnalyticsService {
                 AnalyticsDTO analytics = new AnalyticsDTO();
                 LocalDate today = LocalDate.now();
 
-                // 🔹 Filter out Admins to only count Employees
+
                 List<Employee> allEmployees = employeeRepository.findByRoleNot(Role.ADMIN);
 
                 long totalEmployees = (allEmployees != null) ? allEmployees.size() : 0;
