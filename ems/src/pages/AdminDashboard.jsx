@@ -44,7 +44,8 @@ function AdminDashboard() {
         try {
             const empId = localStorage.getItem("employeeId");
             const currentRole = localStorage.getItem("role");
-
+            console.log("DEBUG CURRENT ROLE:", currentRole);
+            console.log("DEBUG EMPLOYEE ID:", empId); 
             const promises = [
                 getDashboardAnalytics().catch(err => {
                     console.error("Analytics failed", err);
