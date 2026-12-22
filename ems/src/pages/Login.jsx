@@ -21,7 +21,11 @@ function Login() {
                 const id = response.data.id;
 
                 AuthService.saveUser(response.data.token, role);
-                localStorage.setItem("employeeId", id || "");
+                if (role === "ADMIN") {
+                    localStorage.setItem("employeeId", "-1");
+                } else {
+                    localStorage.setItem("employeeId", String(id));
+                }
                 localStorage.setItem("loggedInEmail", email);
 
                 if (role === "ADMIN") {
@@ -70,13 +74,13 @@ function Login() {
                 </div>
 
                 {errorMessage && (
-                    <div className="alert alert-danger text-center shadow-sm border-0" 
-                         style={{ 
-                             borderRadius: "12px", 
-                             background: "rgba(220, 38, 38, 0.2)", 
-                             color: "#fca5a5",
-                             fontSize: "0.9rem"
-                         }}>
+                    <div className="alert alert-danger text-center shadow-sm border-0"
+                        style={{
+                            borderRadius: "12px",
+                            background: "rgba(220, 38, 38, 0.2)",
+                            color: "#fca5a5",
+                            fontSize: "0.9rem"
+                        }}>
                         <i className="ri-error-warning-line me-2"></i> {errorMessage}
                     </div>
                 )}
@@ -91,8 +95,8 @@ function Login() {
                             <input
                                 type="email"
                                 className="form-control bg-transparent text-white border-start-0"
-                                style={{ 
-                                    borderRadius: "0 12px 12px 0", 
+                                style={{
+                                    borderRadius: "0 12px 12px 0",
                                     border: "1px solid rgba(255, 255, 255, 0.2)",
                                     padding: "12px"
                                 }}
@@ -113,8 +117,8 @@ function Login() {
                             <input
                                 type="password"
                                 className="form-control bg-transparent text-white border-start-0"
-                                style={{ 
-                                    borderRadius: "0 12px 12px 0", 
+                                style={{
+                                    borderRadius: "0 12px 12px 0",
                                     border: "1px solid rgba(255, 255, 255, 0.2)",
                                     padding: "12px"
                                 }}
@@ -126,11 +130,11 @@ function Login() {
                         </div>
                     </div>
 
-                    <button 
-                        type="submit" 
+                    <button
+                        type="submit"
                         className="btn w-100 py-3 rounded-3 text-white fw-bold mb-4 d-flex justify-content-center align-items-center"
-                        style={{ 
-                            background: "linear-gradient(45deg, #4facfe 0%, #00f2fe 100%)", 
+                        style={{
+                            background: "linear-gradient(45deg, #4facfe 0%, #00f2fe 100%)",
                             border: "none",
                             transition: "all 0.3s ease",
                             boxShadow: "0 10px 20px -5px rgba(79, 172, 254, 0.4)"
