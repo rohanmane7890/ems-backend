@@ -39,24 +39,25 @@ function AdminDashboard() {
         }
     }, [navigate, role]);
 
+
     const fetchData = async () => {
         try {
-            // Only fetch employee profile for a valid employee ID
             const empId = localStorage.getItem("employeeId");
-            
-            // Build the list of promises to fetch
+            const currentRole = localStorage.getItem("role");
+
             const promises = [
-                getDashboardAnalytics().catch(err => { console.error("Analytics failed", err); return { data: {} }; }),
-                getAllEmployees().catch(err => { console.error("Employee list failed", err); return { data: [] }; })
+                getDashboardAnalytics().catch(err => {
+                    console.error("Analytics failed", err);
+                    return { data: {} };
+                }),
+                getAllEmployees().catch(err => {
+                    console.error("Employee list failed", err);
+                    return { data: [] };
+                })
             ];
 
-            // Only fetch from DB if it's not the hardcoded admin
-            // if (empId !== "-1") {
-            //     promises.push(getEmployee(empId).catch(err => { console.error("Profile failed", err); return { data: null }; }));
-            // }
-
             // Fetch profile only for a valid employee account
-            if (role !== "ADMIN" && Number(empId) > 0) {
+            if (currentRole !== "ADMIN" && Number(empId) > 0) {
                 promises.push(
                     getEmployee(empId).catch(err => {
                         console.error("Profile failed", err);
@@ -64,14 +65,16 @@ function AdminDashboard() {
                     })
                 );
             }
+
             const results = await Promise.all(promises);
-            
+
             const analyticsData = results[0].data;
             const employeesData = results[1].data;
+
             let profileData = results[2]?.data || null;
 
-            // Handle hardcoded admin profile
-            if (role==="ADMIN") {
+            // Hardcoded Admin profile
+            if (currentRole === "ADMIN") {
                 profileData = {
                     firstName: "System",
                     lastName: "Admin",
@@ -80,19 +83,34 @@ function AdminDashboard() {
                 };
             }
 
-            console.log("DEBUG: Analytics data fetched:", analyticsData);
-            console.log("DEBUG: Employees data fetched:", employeesData);
+            console.log("DEBUG: Current role:", currentRole);
+            console.log("DEBUG: Employee ID:", empId);
+            console.log("DEBUG: Analytics data:", analyticsData);
+            console.log("DEBUG: Employees data:", employeesData);
 
-            setAnalytics(analyticsData || { totalEmployees: 0, presentToday: 0, absentToday: 0, newJoinersThisMonth: 0 });
-            setRecentEmployees(Array.isArray(employeesData) ? employeesData.slice(-5).reverse() : []);
+            setAnalytics(analyticsData || {
+                totalEmployees: 0,
+                presentToday: 0,
+                absentToday: 0,
+                newJoinersThisMonth: 0
+            });
+
+            setRecentEmployees(
+                Array.isArray(employeesData)
+                    ? employeesData.slice(-5).reverse()
+                    : []
+            );
+
             setAdminProfile(profileData);
             setLoading(false);
+
         } catch (error) {
             console.error("Critical error fetching dashboard data", error);
             setLoading(false);
             toast.error("Some data failed to load. Please refresh.");
         }
     };
+
 
     const exportToExcel = async () => {
         try {
