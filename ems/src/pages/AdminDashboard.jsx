@@ -42,6 +42,20 @@ function AdminDashboard() {
     const fetchData = async () => {
         try {
             // Only fetch employee profile for a valid employee ID
+            const empId = localStorage.getItem("employeeId");
+            
+            // Build the list of promises to fetch
+            const promises = [
+                getDashboardAnalytics().catch(err => { console.error("Analytics failed", err); return { data: {} }; }),
+                getAllEmployees().catch(err => { console.error("Employee list failed", err); return { data: [] }; })
+            ];
+
+            // Only fetch from DB if it's not the hardcoded admin
+            // if (empId !== "-1") {
+            //     promises.push(getEmployee(empId).catch(err => { console.error("Profile failed", err); return { data: null }; }));
+            // }
+
+            // Fetch profile only for a valid employee account
             if (role !== "ADMIN" && Number(empId) > 0) {
                 promises.push(
                     getEmployee(empId).catch(err => {
@@ -50,17 +64,6 @@ function AdminDashboard() {
                     })
                 );
             }
-            // Build the list of promises to fetch
-            const promises = [
-                getDashboardAnalytics().catch(err => { console.error("Analytics failed", err); return { data: {} }; }),
-                getAllEmployees().catch(err => { console.error("Employee list failed", err); return { data: [] }; })
-            ];
-
-            // Only fetch from DB if it's not the hardcoded admin
-            if (empId !== "-1") {
-                promises.push(getEmployee(empId).catch(err => { console.error("Profile failed", err); return { data: null }; }));
-            }
-
             const results = await Promise.all(promises);
             
             const analyticsData = results[0].data;
@@ -68,7 +71,7 @@ function AdminDashboard() {
             let profileData = results[2]?.data || null;
 
             // Handle hardcoded admin profile
-            if (empId === "-1") {
+            if (role==="ADMIN") {
                 profileData = {
                     firstName: "System",
                     lastName: "Admin",
