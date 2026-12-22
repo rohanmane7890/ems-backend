@@ -41,8 +41,15 @@ function AdminDashboard() {
 
     const fetchData = async () => {
         try {
-            const empId = localStorage.getItem("employeeId");
-            
+            // Only fetch employee profile for a valid employee ID
+            if (role !== "ADMIN" && Number(empId) > 0) {
+                promises.push(
+                    getEmployee(empId).catch(err => {
+                        console.error("Profile failed", err);
+                        return { data: null };
+                    })
+                );
+            }
             // Build the list of promises to fetch
             const promises = [
                 getDashboardAnalytics().catch(err => { console.error("Analytics failed", err); return { data: {} }; }),
