@@ -26,7 +26,11 @@ function AdminLogin() {
 
                 if (role === "ADMIN") {
                     AuthService.saveUser(response.data.token, role);
-                    localStorage.setItem("employeeId", id || "-1");
+                    if (role === "ADMIN") {
+                        localStorage.setItem("employeeId", "-1");
+                    } else {
+                        localStorage.setItem("employeeId", String(id));
+                    }
                     localStorage.setItem("loggedInEmail", email);
                     navigate("/admin-dashboard");
                 } else {
